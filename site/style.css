@@ -52,25 +52,26 @@ textarea {border:0;padding:22px;resize:vertical;width:100%;min-height:290px;back
 header {position:sticky;top:0;z-index:2;background:#f7f6f2}
 nav {gap:20px}
 .assistant {display:flex;align-items:center;gap:3px;margin-left:auto;color:#383b37}
-.assistant img {display:block;flex:none;object-fit:contain;transform-origin:50% 82%}
-.assistant span {background:#fff;border:1px solid #d7d9d1;border-radius:12px 12px 12px 2px;padding:7px 12px;font-size:.875rem;line-height:1.35}
+#beaver {width:60px;height:60px;flex:none;transform-origin:50% 82%}
+#beaver > img, #beaver > button {display:block;width:100%!important;height:100%!important}
+.assistant #assistant-message {background:#fff;border:1px solid #d7d9d1;border-radius:12px 12px 12px 2px;padding:7px 12px;font-size:.875rem;line-height:1.35}
 .welcome {display:flex;align-items:center;justify-content:space-between;gap:24px}
 .visitor-pass {display:grid;justify-items:center;gap:6px;flex:0 0 204px;font-size:.8125rem;font-weight:600;text-decoration:none;color:#484b43;border-radius:10px}
 .visitor-pass img {display:block;width:100%;height:auto;border-radius:9px}
 .visitor-pass span {text-decoration:underline;text-underline-offset:3px}
 .visitor-pass:hover span {color:#a83e2e}
-.assistant[data-state=welcome] img {animation:greet .85s ease-in-out}
-.assistant[data-state=selected] img {animation:nod .65s ease-in-out}
-.assistant[data-state=working] img {animation:read 1s ease-in-out infinite}
-.assistant[data-state=download] img {animation:cheer .8s ease-out}
+.assistant[data-state=welcome] #beaver {animation:greet .85s ease-in-out}
+.assistant[data-state=selected] #beaver {animation:nod .65s ease-in-out}
+.assistant[data-state=working] #beaver {animation:read 1s ease-in-out infinite}
+.assistant[data-state=download] #beaver {animation:cheer .8s ease-out}
 @keyframes greet {25%,70%{transform:rotate(-9deg)}48%{transform:rotate(6deg)}}
 @keyframes nod {30%,70%{transform:translateY(3px) rotate(7deg)}50%{transform:translateY(-2px)}}
 @keyframes read {0%,100%{transform:rotate(-4deg)}50%{transform:translateY(2px) rotate(5deg)}}
 @keyframes cheer {25%{transform:translateY(-9px) rotate(-11deg)}52%{transform:translateY(1px) scale(1.03,.97)}74%{transform:translateY(-4px) rotate(6deg)}}
 @media(max-width:740px){
   nav {gap:10px}
-  .assistant img {width:43px;height:43px}
-  .assistant span {font-size:.8rem;padding:5px 8px;max-width:150px}
+  #beaver {width:44px;height:44px}
+  .assistant #assistant-message {font-size:.8rem;padding:5px 8px;max-width:150px}
   .welcome {align-items:flex-start;flex-direction:column;gap:16px}
   .visitor-pass {display:flex;flex:auto;gap:12px}
   .visitor-pass img {width:148px}
@@ -81,6 +82,5 @@ nav {gap:20px}
   .brand-icon {width:24px;height:24px;font-size:.8rem}
   .repo {font-size:.8rem}
   .assistant {gap:0;min-width:0}
-  .assistant img {width:38px;height:38px}
 }
-@media(prefers-reduced-motion:reduce){.assistant[data-state] img {animation:none}}
+@media(prefers-reduced-motion:reduce){.assistant[data-state] #beaver {animation:none}}

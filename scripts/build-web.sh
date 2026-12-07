@@ -15,4 +15,9 @@ wasm-bindgen --target no-modules --no-typescript --out-dir "$engine" target/wasm
 tar -xzf "$archive" -C "$engine" --strip-components=1 lib/pdfium.js lib/pdfium.wasm
 tar -xzf "$archive" -C "$engine" LICENSE licenses
 cp site/* "$output/"
+npm ci --prefix scripts/mascot --ignore-scripts --no-audit --no-fund
+npm run --prefix scripts/mascot build
+for package in page-mascot react react-dom scheduler; do
+  cp "scripts/mascot/node_modules/$package/LICENSE" "$engine/licenses/$package.txt"
+done
 touch "$output/.nojekyll"

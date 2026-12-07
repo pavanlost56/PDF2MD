@@ -1,0 +1,16 @@
+{
+  "name": "pdf2md-web-mascot",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild mount.js --bundle --minify --format=esm --outfile=../../target/site/beaver.js"
+  },
+  "dependencies": {
+    "page-mascot": "0.1.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

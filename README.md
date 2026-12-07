@@ -4,9 +4,11 @@
 
 Choose or drop a PDF, convert it, then edit, copy, or download the Markdown. The web version runs PDFium and the desktop app’s Rust conversion code in a browser worker. Files stay on your device. Both versions read embedded PDF text and URI links. Image-only scans need OCR before conversion.
 
+The header beaver follows your pointer and reacts to a tap using [Page Mascot](https://koboyo.com/page-mascot). Its downloadable visitor patch is inspired by the [Collect UI badge reference](https://collectui.com/designs/badge-ui-design-inspiration/04b03054-1228-47b9-a1c2-d7a292b9dab2).
+
 ## Run the website locally
 
-Install Rust, then run these commands from the repository root.
+Install Rust and Node.js 20 or newer with npm, then run these commands from the repository root.
 
 ```sh
 rustup target add wasm32-unknown-unknown
