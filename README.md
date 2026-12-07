@@ -15,7 +15,7 @@ scripts/build-web.sh
 python3 -m http.server 8000 --directory target/site
 ```
 
-Open [the local converter](http://localhost:8000). Rebuild after changing the web assets or Rust code. The build downloads a checksum-pinned PDFium release and includes its licenses in the site. GitHub Actions rebuilds and deploys pushes to `main`.
+Open [the local converter](http://localhost:8000). Rebuild after changing the web assets or Rust code. The build downloads a checksum-pinned PDFium release and includes its licenses in the site. GitHub Actions builds the website on pushes to `main` and uploads the result as the `github-pages` artifact. GitHub Pages serves the root of the `gh-pages` branch. To publish an update, copy the contents of `target/site/` (including `.nojekyll`) into a checkout of `gh-pages`, commit, and push that branch.
 
 ## Run the desktop app
 

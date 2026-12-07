@@ -1,4 +1,4 @@
-name: Publish converter
+name: Build converter website
 on:
   push:
     branches: [main]
@@ -29,15 +29,3 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: target/site
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.publish.outputs.page_url }}
-    steps:
-      - id: publish
-        uses: actions/deploy-pages@v5
