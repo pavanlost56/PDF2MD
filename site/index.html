@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <title>PDF2MD · PDF to Markdown</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header><nav><a class="brand" href="./" aria-label="PDF2MD home"><span class="brand-icon" aria-hidden="true">M↓</span> PDF2MD</a><a class="repo" href="https://github.com/pavanlost56/PDF2MD">GitHub</a></nav></header>
+  <main>
+    <h1>PDF to Markdown<span>.</span></h1>
+    <p class="intro">Turn PDF text and links into editable Markdown, right in your browser.</p>
+    <div class="workspace">
+      <section class="panel source" aria-labelledby="source-heading">
+        <h2 id="source-heading">Source PDF</h2>
+        <div id="drop" class="drop">
+          <div class="sheets" aria-hidden="true"><span>PDF</span></div>
+          <strong id="filename">Drop a PDF here</strong>
+          <small id="details">or select a file from your device</small>
+          <input type="file" id="file" accept=".pdf,application/pdf" hidden>
+          <button id="choose" type="button">Choose PDF</button>
+        </div>
+        <button id="convert" class="primary" type="button" disabled>Convert to Markdown</button>
+        <p class="privacy">Your file stays on this device.</p>
+      </section>
+      <section class="panel output" aria-labelledby="output-heading">
+        <div class="toolbar"><h2 id="output-heading">Markdown</h2>
+          <div class="actions"><button id="copy" type="button" disabled>Copy</button><button id="download" type="button" disabled>Download .md</button></div>
+        </div>
+        <div class="editor">
+          <div id="empty"><span class="md-mark" aria-hidden="true">M↓</span><strong>No Markdown yet</strong><small>Convert a PDF to edit its text here.</small></div>
+          <textarea hidden id="markdown" aria-labelledby="output-heading" spellcheck="false"></textarea>
+        </div>
+        <div class="statusbar"><span id="status" role="status">Ready</span><span id="count"></span></div>
+      </section>
+    </div>
+    <noscript>Enable JavaScript to convert PDFs on this device.</noscript>
+  </main>
+</body>
+</html>
