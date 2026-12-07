@@ -9,10 +9,21 @@
   <script type="module" src="./app.js"></script>
 </head>
 <body>
-  <header><nav><a class="brand" href="./" aria-label="PDF2MD home"><span class="brand-icon" aria-hidden="true">M↓</span> PDF2MD</a><a class="repo" href="https://github.com/pavanlost56/PDF2MD">GitHub</a></nav></header>
+  <header><nav><a class="brand" href="./" aria-label="PDF2MD home"><span class="brand-icon" aria-hidden="true">M↓</span> PDF2MD</a>
+    <div class="assistant" id="assistant" data-state="welcome">
+      <img src="./mascot.png" alt="" width="60" height="60">
+      <span id="assistant-message">Welcome! Your badge is ready.</span>
+    </div>
+    <a class="repo" href="https://github.com/pavanlost56/PDF2MD">GitHub</a></nav></header>
   <main>
+    <div class="welcome"><div>
     <h1>PDF to Markdown<span>.</span></h1>
     <p class="intro">Turn PDF text and links into editable Markdown, right in your browser.</p>
+    </div>
+    <a class="visitor-pass" href="./visitor-badge.png" download="PDF2MD-visitor-badge.png">
+      <img src="./visitor-badge.png" alt="PDF2MD visitor badge" width="720" height="264">
+      <span>Save your badge</span>
+    </a></div>
     <div class="workspace">
       <section class="panel source" aria-labelledby="source-heading">
         <h2 id="source-heading">Source PDF</h2>
